@@ -15,6 +15,8 @@ module.exports = grammar({
       $.entity_decl,
       $.interface_decl,
       $.component_decl,
+      $.configuration_decl,
+      $.deployment_decl,
     ),
 
     // type Foo = Bar;
@@ -128,12 +130,77 @@ module.exports = grammar({
       field('port', $.identifier),
     ),
 
+    // ── Configuration ──────────────────────────────────────────────────────
+
+    // configuration MySystem { ... }
+    configuration_decl: $ => seq(
+      'configuration',
+      field('name', $.identifier),
+      '{',
+      repeat($.configuration_member),
+      '}',
+    ),
+
+    configuration_member: $ => choice(
+      $.instance_decl,
+      $.wire_decl,
+    ),
+
+    // instance serviceA: ServiceA;
+    instance_decl: $ => seq(
+      'instance',
+      field('name', $.identifier),
+      ':',
+      field('component', $.identifier),
+      ';',
+    ),
+
+    // wire serviceA.out -> serviceB.in;
+    wire_decl: $ => seq(
+      'wire',
+      field('from', $.config_endpoint),
+      '->',
+      field('to', $.config_endpoint),
+      ';',
+    ),
+
+    config_endpoint: $ => seq(
+      field('owner', $.identifier),
+      '.',
+      field('port', $.identifier),
+    ),
+
+    // ── Deployment ─────────────────────────────────────────────────────────
+
+    // deployment Production of MySystem { ... }
+    deployment_decl: $ => seq(
+      'deployment',
+      field('name', $.identifier),
+      'of',
+      field('configuration', $.identifier),
+      '{',
+      repeat($.deployment_mapping),
+      '}',
+    ),
+
+    // serviceA on "server-1";
+    deployment_mapping: $ => seq(
+      field('instance', $.identifier),
+      'on',
+      field('target', $.string),
+      ';',
+    ),
+
+    // ── Shared ─────────────────────────────────────────────────────────────
+
     type_ref: $ => choice(
       $.primitive_type,
       $.identifier,
     ),
 
     primitive_type: $ => choice('String', 'Int', 'Bool', 'void'),
+
+    string: $ => token(seq('"', /[^"]*/, '"')),
 
     identifier: $ => /[_a-zA-Z][\w_]*/,
 

@@ -64,6 +64,77 @@
     }
   },
   {
+    "type": "config_endpoint",
+    "named": true,
+    "fields": {
+      "owner": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "port": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "configuration_decl",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "configuration_member",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "configuration_member",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "instance_decl",
+          "named": true
+        },
+        {
+          "type": "wire_decl",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "connection_decl",
     "named": true,
     "fields": {
@@ -102,6 +173,14 @@
           "named": true
         },
         {
+          "type": "configuration_decl",
+          "named": true
+        },
+        {
+          "type": "deployment_decl",
+          "named": true
+        },
+        {
           "type": "entity_decl",
           "named": true
         },
@@ -114,6 +193,68 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "deployment_decl",
+    "named": true,
+    "fields": {
+      "configuration": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "deployment_mapping",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "deployment_mapping",
+    "named": true,
+    "fields": {
+      "instance": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -188,6 +329,32 @@
         "types": [
           {
             "type": "type_ref",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "instance_decl",
+    "named": true,
+    "fields": {
+      "component": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
             "named": true
           }
         ]
@@ -441,6 +608,32 @@
     }
   },
   {
+    "type": "wire_decl",
+    "named": true,
+    "fields": {
+      "from": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "config_endpoint",
+            "named": true
+          }
+        ]
+      },
+      "to": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "config_endpoint",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "(",
     "named": false
   },
@@ -506,7 +699,15 @@
     "named": false
   },
   {
+    "type": "configuration",
+    "named": false
+  },
+  {
     "type": "connect",
+    "named": false
+  },
+  {
+    "type": "deployment",
     "named": false
   },
   {
@@ -518,6 +719,10 @@
     "named": true
   },
   {
+    "type": "instance",
+    "named": false
+  },
+  {
     "type": "interface",
     "named": false
   },
@@ -525,6 +730,14 @@
     "type": "line_comment",
     "named": true,
     "extra": true
+  },
+  {
+    "type": "of",
+    "named": false
+  },
+  {
+    "type": "on",
+    "named": false
   },
   {
     "type": "part",
@@ -547,11 +760,19 @@
     "named": false
   },
   {
+    "type": "string",
+    "named": true
+  },
+  {
     "type": "type",
     "named": false
   },
   {
     "type": "void",
+    "named": false
+  },
+  {
+    "type": "wire",
     "named": false
   },
   {
