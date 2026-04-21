@@ -1,0 +1,19 @@
+{
+  "name": "tree-sitter-component-dsl",
+  "version": "0.0.1",
+  "description": "Tree-sitter grammar for Component DSL",
+  "main": "bindings/node",
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test"
+  },
+  "tree-sitter": [
+    {
+      "scope": "source.component-dsl",
+      "file-types": ["dsl"]
+    }
+  ],
+  "devDependencies": {
+    "tree-sitter-cli": "^0.26.0"
+  }
+}
