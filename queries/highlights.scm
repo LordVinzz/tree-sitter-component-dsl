@@ -50,6 +50,9 @@
 "(" @punctuation.bracket
 ")" @punctuation.bracket
 
+; Array type suffix
+(type_ref "[]" @punctuation.bracket)
+
 ; Comments
 (line_comment) @comment
 (block_comment) @comment

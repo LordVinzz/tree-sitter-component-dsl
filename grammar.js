@@ -121,9 +121,9 @@ module.exports = grammar({
       field('port', $.identifier),
     ),
 
-    type_ref: $ => choice(
-      $.primitive_type,
-      $.identifier,
+    type_ref: $ => seq(
+      choice($.primitive_type, $.identifier),
+      optional('[]'),
     ),
 
     primitive_type: $ => choice('String', 'Int', 'Bool', 'void'),

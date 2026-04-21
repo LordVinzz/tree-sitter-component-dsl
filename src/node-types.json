@@ -485,6 +485,10 @@
     "named": false
   },
   {
+    "type": "[]",
+    "named": false
+  },
+  {
     "type": "atomic",
     "named": false
   },
