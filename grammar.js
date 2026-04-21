@@ -1,5 +1,5 @@
 module.exports = grammar({
-  name: 'component_dsl',
+  name: 'component_radl',
 
   extras: $ => [
     /\s/,
